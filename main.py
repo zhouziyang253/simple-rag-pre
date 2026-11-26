@@ -1,5 +1,6 @@
 import pickle
 from sentence_transformers import SentenceTransformer
+from src.pic2text.func_write_as_txt import func_write_as_text
 from src.answer.func_getanswer import func_getanswer
 from openai import OpenAI
 from src.vector_db.fuc_write_in import func_get_locations,func_write_in
@@ -28,7 +29,8 @@ if __name__ == "__main__":
     embeddingmodel = SentenceTransformer('BAAI/bge-m3',revision='main',local_files_only=True)
     update_state =input("Do you need to update the knowledge base? y/n: ")
     if update_state=='y':
-                locations = func_get_locations("data")
+                func_write_as_text(p2t_model="qwen2.5vl:3b",pic_locations=func_get_locations("pic"))
+                locations = func_get_locations("data")+func_get_locations("data_pic2text")
                 func_write_in(locations=locations,
                           embeddingmodel=embeddingmodel)
     else:
