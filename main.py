@@ -30,17 +30,26 @@ if __name__ == "__main__":
     update_state =input("Do you need to update the knowledge base? y/n: ")
     if update_state=='y':
                 func_write_as_text(p2t_model="qwen2.5vl:3b",pic_locations=func_get_locations("pic"))
-                locations = func_get_locations("data")+func_get_locations("data_pic2text")
+                locations = func_get_locations("data")
                 func_write_in(locations=locations,
-                          embeddingmodel=embeddingmodel)
+                          embeddingmodel=embeddingmodel,
+                          mode = "text")
+                locations = func_get_locations("data_pic2text")
+                func_write_in(locations = locations,
+                                   embeddingmodel =embeddingmodel,
+                                   mode = "graph")
     else:
-        locations = func_get_locations("data_vector")
+        locations = func_get_locations("data_vector") + func_get_locations("data_pic2text")
         if not locations:
                 raise FileNotFoundError("The currnet knowledge base is empty, please initialize first.")
-    with open("data_vector/vector_db_test.pkl","rb") as f:
+    with open("data_vector/vector_db_text.pkl","rb") as f:
              info_db = pickle.load(f)
-    vector_db =[]
-    for info in info_db:
-            vector_db.append(info["vector"])
-    
-    main(info_db=info_db,vector_db=vector_db,client=client,embeddingmodel=embeddingmodel)
+#     vector_db =[]
+    with open ("data_vector/vector_db_pic.pkl","rb") as f:
+            info_db_graph =pickle.load(f)
+#     for info in info_db+info_db_graph:
+#             vector_db.append(info["vector"])
+
+    info_db_all = info_db +info_db_graph
+    vector_db = [info["vector"] for info in info_db_all]
+    main(info_db=info_db_all,vector_db=vector_db,client=client,embeddingmodel=embeddingmodel)

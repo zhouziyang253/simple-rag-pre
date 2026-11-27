@@ -1,5 +1,11 @@
 import re
 
+def get_whole(str0)->list[str]:
+    """这里只是将文本作为一个整体读入"""
+    with open (str0,encoding='utf-8') as f:
+        text = f.read()
+    return [text]
+
 def get_row(str0)->list[str]:
     '''给出路径，用来返回文本切为行的字符串列表'''
     with open(str0,encoding="utf-8") as f:

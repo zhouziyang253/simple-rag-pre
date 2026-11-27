@@ -10,6 +10,8 @@ def answer_info(query_vector:list,info_db:list[dict],vector_db:list,top_k = 5)->
     其中第一层表示针对不同的query chunks,第二层针对每一个问题返回的chunks块的信息,
     每个块以dict形式保存["id":...,"vector":...,"text":...,"location":...]'''
 
+    if len(vector_db)<top_k:
+        top_k = len(vector_db)
     answer_matrix = util.cos_sim(query_vector,vector_db)
     # print(answer_matrix)
     answer_info = []

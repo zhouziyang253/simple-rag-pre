@@ -1,12 +1,16 @@
-from src.cutting.func_get_text import max_num_chunks,get_row
+from src.cutting.func_get_text import max_num_chunks,get_row,get_whole
 from src.embedding.func_embedding import func_embedding
 
 
-def func_vectordic(locations:list[str],embeddingmodel)->list[dict]:
+def func_vectordic(locations:list[str],embeddingmodel,mode:str)->list[dict]:
+    """将指定的目录的文本文件转化为向量"""
     info = []
     for location in locations:
-        rows = get_row(location)
-        chunks = max_num_chunks(MAX_NUM=100,rows=rows)
+        if mode =="text":
+            rows = get_row(location)
+            chunks = max_num_chunks(MAX_NUM=100,rows=rows)
+        elif mode == "graph":
+            chunks = get_whole(location)
         embeddings = func_embedding(chunks=chunks,embeddingmodel=embeddingmodel)
         # single_info = {”id“:id(embedding),"vector":embedding,"原文":chunk,"出处":location}
         for i in range(len(chunks)):
